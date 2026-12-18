@@ -1,0 +1,99 @@
+@import 'tailwindcss';
+
+@theme {
+  /* Palette ENERQIS */
+  --color-navy: #102b46;
+  --color-navy-light: #1a3d5f;
+  --color-navy-deep: #0a1d30;
+  --color-vert: #20a67a;
+  --color-vert-dark: #178a64;
+  --color-turquoise: #26a6b8;
+  --color-turquoise-dark: #1e8a99;
+  --color-soleil: #f2a541;
+  --color-soleil-dark: #dd8d24;
+  --color-mist: #f3f6f8;
+
+  --font-sans: 'Lato', ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  --shadow-soft: 0 10px 40px -12px rgb(16 43 70 / 0.18);
+  --shadow-card: 0 2px 12px -2px rgb(16 43 70 / 0.08);
+  --shadow-lift: 0 24px 48px -16px rgb(16 43 70 / 0.25);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+  }
+
+  body {
+    @apply bg-white text-navy font-sans antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: rgb(38 166 184 / 0.25);
+    color: var(--color-navy);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-turquoise);
+    outline-offset: 2px;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-black leading-[1.12] tracking-tight;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .container-site {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-xs font-black uppercase tracking-[0.22em] text-turquoise-dark;
+  }
+
+  .eyebrow::before {
+    content: '';
+    @apply inline-block h-px w-8 bg-turquoise;
+  }
+
+  .link-underline {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1.5px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 0.3s ease;
+  }
+  .link-underline:hover {
+    background-size: 100% 1.5px;
+  }
+
+  .glass {
+    @apply bg-white/90 backdrop-blur-md;
+  }
+
+  .grain-navy {
+    background:
+      radial-gradient(ellipse 80% 60% at 20% 0%, rgb(38 166 184 / 0.22), transparent 60%),
+      radial-gradient(ellipse 60% 50% at 90% 100%, rgb(32 166 122 / 0.18), transparent 55%),
+      var(--color-navy);
+  }
+}
