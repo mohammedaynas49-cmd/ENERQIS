@@ -25,7 +25,7 @@ npm run preview    # prévisualisation du build
 Guide pas à pas (Supabase → GitHub → Vercel → domaine) : **[DEPLOIEMENT.md](DEPLOIEMENT.md)**.
 L'API fonctionne en dev (fichiers JSON) et en production (Supabase) avec le
 **même code** : `server/router.ts` est monté par `vite.config.ts` (dev) et par
-`api/[[...slug]].ts` (Vercel).
+`api/[...slug].ts` (Vercel).
 
 ## 🧭 Architecture
 

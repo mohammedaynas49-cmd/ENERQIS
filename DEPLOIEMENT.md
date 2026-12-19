@@ -145,7 +145,7 @@ Tout se fait depuis **`votre-domaine/admin`** :
 src/…                  → application React (Vite)
 server/router.ts       → API partagée (dev + production)
 vite.config.ts         → monte ce routeur en middleware en développement
-api/[[...slug]].ts     → même routeur exposé en fonction Vercel
+api/[...slug].ts     → même routeur exposé en fonction Vercel
 supabase/schema.sql    → table site_data + bucket site-images
 data/*.json            → stockage local en développement uniquement
 ```

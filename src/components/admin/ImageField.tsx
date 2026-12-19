@@ -29,7 +29,7 @@ export function ImageField({ id, label, value, onChange, hint }: ImageFieldProps
       return
     }
     if (file.size > MAX_SIZE) {
-      setError('Image trop volumineuse (5 Mo maximum).')
+      setError('Image trop volumineuse (3 Mo maximum).')
       return
     }
     setBusy(true)

@@ -1,11 +1,11 @@
 import { defineConfig, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
-import { routeApi } from './server/router'
+import { routeApi } from './api/site'
 
 /**
  * API intégrée en développement : le même routeur que la
- * production Vercel (server/router.ts) est monté en middleware.
+ * production Vercel (api/site.ts) est monté en middleware.
  */
 function enerqisApi(): Plugin {
   return {
